@@ -15,8 +15,8 @@ entries, and proves the **deterministic row-product reduction**
 expressing the squared norm of the projection as `1/k` times a sum of squared
 row–vector products. Under the Gaussian law on `A`, each `Aᵢ · x` is `N(0, ‖x‖²)`
 (Gaussian rotation invariance), so `k · ‖f x‖² / ‖x‖²` has the chi-squared law of
-`JL.ChiSquared`; that probabilistic reduction is the one ingredient consumed as a
-labeled hypothesis by the existence theorem.
+`JL.ChiSquared`; that probabilistic reduction is proven in `JL.Rotation`
+(`jlMap_concentration`) and used by the end-to-end theorem in `JL.EndToEnd`.
 -/
 
 open scoped BigOperators
