@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and audit axioms
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      # Fetches the mathlib cache and runs `lake build`. The audit then fails the job if
+      # anything in `JL` depends on `sorry` or an axiom beyond mathlib's standard three.
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          axiom-audit: true
+          axiom-audit-root: JL

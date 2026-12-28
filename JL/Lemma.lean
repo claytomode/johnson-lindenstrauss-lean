@@ -16,7 +16,7 @@ specializes it to pairwise-distance preservation. The per-pair concentration
 hypothesis `hpair` is exactly the norm-preservation bound applied to each difference
 vector `Q a - Q b` (Gaussian rotation invariance turns each into the chi-squared law),
 and `hcard` is the union-bound counting condition implied by
-`k ≥ ⌈8 · log n / (ε² − ε³)⌉`.
+`4 · log (2 n²) < (ε² − ε³) · k` (see `card_condition` in `JL.EndToEnd`).
 -/
 
 open MeasureTheory ProbabilityTheory Real
